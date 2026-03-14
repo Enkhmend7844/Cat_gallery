@@ -1,0 +1,31 @@
+Test Case ID: 01
+Title: Duplicated option
+Precondition: No Precondition
+Test Data: Duplicated option
+Steps to reproduce: choose the temperament, click the button
+Expected result: You will see duplicated option
+Actual result: Duplicated calm
+Status: pass
+Severity: middle
+
+
+Test Case ID: 02
+Title: Check the dropdown arrow
+Precondition: Can choose the categories
+Test Data: Arrow
+Steps to reproduce: see the Activity level
+Expected result: Arrow should be ▼ like other dropdowns.
+Actual result: There is no arrow.
+Status: Fail
+Severity: High
+
+
+Test Case ID: 03
+Title: Typo
+Precondition: No precondition
+Test Data: Check the words
+Steps to reproduce: Go to the site. See the name of the cat
+Expected result: Siamese
+Actual result: Siameesee
+Status: Fail
+Severity: Low

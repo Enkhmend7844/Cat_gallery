@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Your Cat (simplified)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #e2e9f0;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            color: #1e3a5f;
+        }
+        .box {
+            background: white;
+            width: 320px;
+            margin: 20px auto;
+            padding: 25px 15px;
+            border: 1px solid #a0b8cc;
+            border-radius: 20px;
+        }
+        select {
+            width: 80%;
+            padding: 8px;
+            margin: 8px 0 15px;
+            border-radius: 30px;
+            border: 1px solid #8aa0b8;
+            background: white;
+        }
+
+
+
+
+        #activity {
+            appearance: none; 
+        }
+
+        #activity::after {
+            content: "^"; 
+        }
+        button {
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px 0 10px;
+        }
+        button:hover {
+            background: #143048;
+        }
+        #result {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .cat-card {
+            width: 200px;
+            border: 1px solid #2b4f73;
+            border-radius: 20px;
+            padding: 15px 10px;
+            background: #f8fbfe;
+        }
+        .cat-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            background: #ddd;
+        }
+        .cat-card h3 {
+            margin: 10px 0 5px;
+            color: #0b2a44;
+        }
+        .cat-card p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        .no-match {
+            background: #ffe1cf;
+            border: 1px solid #d88c5e;
+            color: #65381b;
+            padding: 15px 25px;
+            border-radius: 60px;
+            width: 70%;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Find Your Perfect Cat ≽(•⩊ •マ≼</h1>
+
+<div class="box">
+    <h3 style="margin-top:0;">1. Choose preferences</h3>
+
+    <label>Temperament</label><br>
+    <select id="temperament">
+        <option value="calm">Calm</option>
+        <option value="playful">Playful</option>
+        <option value="energetic">Energetic</option>
+        <option value="friendly">Friendly</option>
+        <option value="curious">Curious</option>
+        <option value="curious">Calm</option>
+        
+    </select>
+
+    <br>
+
+    <label>Size</label><br>
+    <select id="size">
+        <option value="small">Small</option>
+        <option value="middle">Medium</option>
+        <option value="big">Large</option>
+    </select>
+
+    <br>
+
+    <label>Activity level</label><br>
+    <select id="activity">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+    </select>
+
+    <br>
+    <button onclick="findCat()">Find cat</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const cats = [
+    { breed: "Siameesee", temperament: "calm", size: "middle", activity: "medium",
+      image: "https://i.pinimg.com/736x/e1/85/32/e18532071c120af8cb84df4701dade82.jpg" },
+    { breed: "Persian", temperament: "calm", size: "middle", activity: "low",
+      image: "https://i.pinimg.com/736x/6c/bf/e7/6cbfe7ba9777160a0e55b9ad0261924f.jpg" },
+    { breed: "Maine Coon", temperament: "friendly", size: "big", activity: "medium",
+      image: "https://i.pinimg.com/1200x/4c/e2/6d/4ce26dce65c15abb4e763afc8e9f5c02.jpg" },
+    { breed: "Bengal", temperament: "energetic", size: "middle", activity: "high",
+      image: "https://i.pinimg.com/736x/61/03/0c/61030c4782feae942c03d6c1bc29ff32.jpg" },
+    { breed: "Sphynx", temperament: "curious", size: "small", activity: "high",
+      image: "https://i.pinimg.com/1200x/0c/89/19/0c89192818689a443f4c0cdef180bdef.jpg" },
+    { breed: "Ragdoll", temperament: "calm", size: "big", activity: "low",
+      image: "https://i.pinimg.com/736x/56/0b/d8/560bd8e051730a69576a5cd0dd24978b.jpg" },
+    { breed: "Abyssinian", temperament: "playful", size: "small", activity: "high",
+      image: "https://i.pinimg.com/1200x/62/18/48/621848fb06e2102090eb5f3541449258.jpg" },
+    { breed: "British Shorthair", temperament: "friendly", size: "middle", activity: "low",
+      image: "https://i.pinimg.com/736x/cc/98/70/cc9870cedf8ade656a45c6f92cd406a6.jpg" },
+    { breed: "Scottish Fold", temperament: "calm", size: "small", activity: "low",
+      image: "https://i.pinimg.com/1200x/c9/2c/6c/c92c6c38fdb2cb065934cf9e279ead67.jpg" },
+    { breed: "Norwegian Forest", temperament: "friendly", size: "big", activity: "medium",
+      image: "https://i.pinimg.com/1200x/fc/3c/f1/fc3cf15b81cfb1c561933320e40cd9f8.jpg" },
+    { breed: "Cornish Rex", temperament: "playful", size: "small", activity: "high",
+      image: "https://i.pinimg.com/1200x/ca/c4/43/cac443d19deffc5b03e703e68d864e36.jpg" }
+];
+
+function findCat() {
+    const selectedTemper = document.getElementById("temperament").value;
+    const selectedSize = document.getElementById("size").value;
+    const selectedActivity = document.getElementById("activity").value;
+
+    const matches = cats.filter(cat => 
+        cat.temperament === selectedTemper &&
+        cat.size === selectedSize &&
+        cat.activity === selectedActivity
+    );
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "";  
+
+    if (matches.length === 0) {
+        resultDiv.innerHTML = '<div class="no-match">/ᐠ ╥ ˕ ╥マ No cat matches — try different options.</div>';
+        return;
+    }
+
+    let html = "";
+    matches.forEach(cat => {
+        let sizeText = cat.size === "small" ? "Small" : (cat.size === "middle" ? "Medium" : "Large");
+
+        html += `
+            <div class="cat-card">
+                <h3>${cat.breed}</h3>
+                <img src="${cat.image}" alt="${cat.breed}">
+                <p><strong>Temperament:</strong> ${cat.temperament}</p>
+                <p><strong>Size:</strong> ${sizeText}</p>
+                <p><strong>Activity:</strong> ${cat.activity}</p>
+            </div>
+        `;
+    });
+
+    resultDiv.innerHTML = html;
+}
+
+window.onload = function() {
+    document.getElementById("temperament").value = "calm";
+    document.getElementById("size").value = "middle";
+    document.getElementById("activity").value = "medium";
+    findCat();
+};
+</script>
+</body>
+</html>
